@@ -6,9 +6,9 @@ AI先生（ChatGPT・Gemini）に貼り付けるプロンプトを、演習ご�
 
 | 演習 | URL |
 |---|---|
-| 05 リアルタイム映像配信アプリの作成 | [開く](https://test-student-simulation.github.io/admin-prompt-feeder/?setup=vite-setup&prompt=peerjs-practice&project=peerjs-practice) |
-| 07 Geminiを使った質問応答アプリの作成 | [開く](https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=gemini-practice&project=gemini-practice) |
-| 09 Supabaseによるログイン管理アプリの作成 | [開く](https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=supabase-practice&project=supabase-practice) |
+| 05 リアルタイム映像配信アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=vite-setup&prompt=peerjs-practice&project=peerjs-practice |
+| 07 Geminiを使った質問応答アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=gemini-practice&project=gemini-practice |
+| 09 Supabaseによるログイン管理アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=supabase-practice&project=supabase-practice |
 
 ## 使い方（学生）
 
