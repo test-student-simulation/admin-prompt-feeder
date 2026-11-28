@@ -21,7 +21,16 @@ export function getParams(): ParamsResult {
         return {
             ok: false,
             error:
-                'URLに setup・prompt・project をすべて指定してください。例：?setup=next-setup&prompt=gemini-practice&project=gemini-practice',
+                `URLに setup・prompt・project をすべて指定してください。\n` +
+                `\n` +
+                `05 リアルタイム映像配信アプリの作成\n` +
+                `?setup=vite-setup&prompt=peerjs-practice&project=peerjs-practice\n` +
+                `\n` +
+                `07 Geminiを使った質問応答アプリの作成\n` +
+                `?setup=next-setup&prompt=gemini-practice&project=gemini-practice\n` +
+                `\n` +
+                `09 Supabaseによるログイン管理アプリの作成\n` +
+                `?setup=next-setup&prompt=supabase-practice&project=supabase-practice\n`
         }
     }
     if (!NAME_PATTERN.test(setup) || !NAME_PATTERN.test(prompt) || !NAME_PATTERN.test(project)) {

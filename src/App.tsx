@@ -125,7 +125,7 @@ function Feeder({ params }: { params: Params }) {
 function Message({ text }: { text: string }) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-white p-4">
-      <p className="max-w-2xl border border-black p-4">
+      <p className="max-w-2xl whitespace-pre-line border border-black p-4">
         {text}
       </p>
     </div>
