@@ -180,22 +180,22 @@ Supabaseは、ログインの仕組みやデータベースをインターネッ
 
 ### 操作1：.env.local を作る
 
-* どこに：VS Codeのエクスプローラーで、**いちばん上のフォルダ**（`package.json` があるところ。`app` フォルダの中ではない）に、新しいファイル `.env.local` を作り、この断片を貼り付ける。名前の先頭の `.` を忘れない。
+* どこに：VS Codeのエクスプローラーで、**いちばん上のフォルダ**（`package.json` があるところ。`app` フォルダの中ではない）に、新しいファイル `.env.local` を作る。中身は空のままでよい（操作2で貼る）。名前の先頭の `.` を忘れない。
+* 成功の確認：エクスプローラーの `package.json` と同じ並びに `.env.local` が表示される。
+
+### 操作2：Supabaseから中身をコピーして貼る
+
+* やること：Supabaseのプロジェクトの画面の上のほうにある「Connect」を押し、「Framework」のタブで、フレームワークに **Next.js**（ルーターを選ぶ欄があれば **App Router**）を選ぶ。`.env.local` 用に表示された内容を**全部**コピーし（コピーのボタンがあれば使う）、`.env.local` に貼って保存する（中身があれば、全部置き換える）。
+  * 「shadcn」などの切り替えはOFFのまま。表示されるコードの見本（`page.tsx` など）は使わない。
+  * 「Connect」で見つからない場合は、左のメニューの「Project Settings」→「API Keys」に Publishable key（`sb_publishable_` で始まる）がある。そのときは、下の断片を `.env.local` に貼り、`ここに…を貼る` の部分にそれぞれの値を貼る。`=` の前後にスペースを入れない。値を `"` で囲まない。
+* 何が分かるか：`NEXT_PUBLIC_` で始まる環境変数は、ブラウザに渡ってもよい値という意味。Publishable key は、Gemini演習のAPIキーと違い、公開されてもよいキー。
+* 成功の確認：`.env.local` が次の断片と同じ形になっている。2つの名前が同じで、それぞれ `=` の後ろに値が入っている（チャットには貼らない）。
 
 【断片 2-1】
 ```
 NEXT_PUBLIC_SUPABASE_URL=ここにProject URLを貼る
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=ここにPublishable keyを貼る
 ```
-
-### 操作2：2つの値をSupabaseからコピーする
-
-* やること：Supabaseのプロジェクトの画面の上のほうにある「Connect」を押し、「Framework」のタブで、フレームワークに **Next.js**（ルーターを選ぶ欄があれば **App Router**）を選ぶ。`.env.local` 用に表示された2行から、`NEXT_PUBLIC_SUPABASE_URL=` の後ろの値と、`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=` の後ろの値をコピーして、操作1の `ここに…を貼る` の部分にそれぞれ貼り、保存する。
-  * 「shadcn」などの切り替えはOFFのまま。表示されるコードの見本（`page.tsx` など）は使わない。
-  * 「Connect」で見つからない場合は、左のメニューの「Project Settings」→「API Keys」に Publishable key（`sb_publishable_` で始まる）がある。
-  * `=` の前後にスペースを入れない。値を `"` で囲まない。
-* 何が分かるか：`NEXT_PUBLIC_` で始まる環境変数は、ブラウザに渡ってもよい値という意味。Publishable key は、Gemini演習のAPIキーと違い、公開されてもよいキー。
-* 成功の確認：`.env.local` が2行で、それぞれ `=` の後ろに値が入っている（チャットには貼らない）。
 
 ### 操作3：パッケージを追加する
 
@@ -519,11 +519,11 @@ export const config = {
 
 ### 操作1：メールでのログインの設定を確かめる
 
-* やること：Supabaseのプロジェクトの左のメニューの「Authentication」→「Sign In / Providers」（または「Providers」）で、「Email」を開く。
+* やること：Supabaseのプロジェクトの左のメニューの「Authentication」→「Sign In / Providers」（または「Providers」）を開く。この画面は、項目ごとのグループに分かれている。
 * 成功の確認：
-  * **Email** が有効（Enabled）になっている。
-  * **Confirm email** がONになっている（新規登録のときに確認メールを送る設定）。ステップ12で一時的にOFFにするが、今はONのままにする。
-  * Minimum password length（パスワードの最低の長さ）があれば、初期値（6）のままでよい。
+  * 「**User Signups**」のグループで、**Confirm email** がONになっている（新規登録のときに確認メールを送る設定）。ステップ12で一時的にOFFにするが、今はONのままにする。
+  * 「**Auth Providers**」のグループで、**Email** が有効（Enabled）になっている。
+  * 「Email」を開いて Minimum password length（パスワードの最低の長さ）があれば、初期値（6）のままでよい。
 * 違っていたら、上のとおりに直して保存する。
 
 ### 操作2：戻り先のURLを確かめる
@@ -1632,7 +1632,7 @@ export default async function PrivatePage({
 
 ### 操作1：Confirm emailをOFFにする
 
-* やること：Supabaseの「Authentication」→「Sign In / Providers」（または「Providers」）で「Email」を開き、**Confirm email** をOFFにして保存する。
+* やること：Supabaseの「Authentication」→「Sign In / Providers」（または「Providers」）を開き、「**User Signups**」のグループにある **Confirm email** をOFFにして保存する（「Auth Providers」のグループの「Email」の中ではない）。
 * 何が変わるか：新規登録のときに確認メールを送らず、登録してすぐにログインした状態になる。`actions.ts` の `signUp` は、このとき `data.session`（ログインした状態）が返ってくるので、確認メールの案内を出さずにそのままページを移る（ステップ6で入れておいた処理）。
 * 成功の確認：Confirm email がOFFの状態で保存できた。
 
@@ -1685,6 +1685,7 @@ export default async function PrivatePage({
   * 種類として「Secret」と「Config」などが選べる場合は、どちらでもよい（公開してよい値なので「Config」でよい）。
   * 対象の環境（Environments）を選ぶ欄があれば、すべて選ぶ。
   * 名前は1文字でも違うと読み込まれない。値の前後にスペースを入れない。
+  * PCの `.env.local` を読み込む（「Import .env」など）や、`.env.local` の中身をまとめて貼り付ける方法が表示されていれば、それを使ってもよい。読み込んだ後、2つの名前と値が並んでいることを確かめて保存する。
 * 成功の確認：環境変数の一覧に2つの名前が表示される。
 
 ### 操作2：SupabaseにVercelのURLを登録する
