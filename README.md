@@ -9,6 +9,7 @@ AI先生（ChatGPT・Gemini）に貼り付けるプロンプトを、演習ご�
 | 05 リアルタイム映像配信アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=vite-setup&prompt=peerjs-practice&project=peerjs-practice |
 | 07 Geminiを使った質問応答アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=gemini-practice&project=gemini-practice |
 | 09 Supabaseによるログイン管理アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=supabase-practice&project=supabase-practice |
+| 11 Stripeによる決済アプリの作成 | https://test-student-simulation.github.io/admin-prompt-feeder/?setup=next-setup&prompt=stripe-practice&project=stripe-practice |
 
 ## 使い方（学生）
 
@@ -37,10 +38,11 @@ AI先生（ChatGPT・Gemini）に貼り付けるプロンプトを、演習ご�
 | ファイル | 使う演習 | 種類 |
 |---|---|---|
 | `vite-setup.md` | 05 | グループ1（Vite + Tailwind + GitHub Pages） |
-| `next-setup.md` | 07、09 | グループ1（Next.js + Vercel） |
+| `next-setup.md` | 07、09、11 | グループ1（Next.js + Vercel） |
 | `peerjs-practice.md` | 05 | グループ2 |
 | `gemini-practice.md` | 07 | グループ2 |
 | `supabase-practice.md` | 09 | グループ2 |
+| `stripe-practice.md` | 11 | グループ2 |
 
 ### 書き方のきまり
 

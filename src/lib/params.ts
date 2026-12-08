@@ -30,7 +30,10 @@ export function getParams(): ParamsResult {
                 `?setup=next-setup&prompt=gemini-practice&project=gemini-practice\n` +
                 `\n` +
                 `09 Supabaseによるログイン管理アプリの作成\n` +
-                `?setup=next-setup&prompt=supabase-practice&project=supabase-practice\n`
+                `?setup=next-setup&prompt=supabase-practice&project=supabase-practice\n` +
+                `\n` +
+                `11 Stripeによる決済アプリの作成\n` +
+                `?setup=next-setup&prompt=stripe-practice&project=stripe-practice\n`
         }
     }
     if (!NAME_PATTERN.test(setup) || !NAME_PATTERN.test(prompt) || !NAME_PATTERN.test(project)) {
