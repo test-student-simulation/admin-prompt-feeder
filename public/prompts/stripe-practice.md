@@ -144,7 +144,7 @@ Stripe ──Webhook（署名付き）──→ app/api/stripe/webhook/route.ts
 
 ## ステップ一覧
 
-1 Supabaseのプロジェクトを作る／2 .env.localとパッケージ／3 ログインの部品とページ／4 Stripeの準備／5 Stripe CLIでWebhookを受け取る準備／6 購入記録のテーブルを作る／7 Webhookを受け取る処理／8 購入ボタン／9 支払い後のページ（Realtime）／10 プレミアムページ／11 Vercelで公開する／12 振り返り
+1 Supabaseのプロジェクトを作る／2 .env.localとパッケージ／3 ログインの部品とページ／4 Stripeの準備／5 Stripe CLIでWebhookを受け取る準備／6 購入記録のテーブルを作る／7 Webhookを受け取る処理／8 購入ボタン／9 支払い後に購入を確認するページ／10 プレミアムページ／11 Vercelで公開する／12 振り返り
 
 ## 最初の返答でやること（開始確認）
 
@@ -1424,7 +1424,7 @@ export async function startCheckout() {
 
 ---
 
-# ステップ9／12：支払い後のページ（Realtime）
+# ステップ9／12：支払い後に購入を確認するページ
 
 【AI先生へ：このステップのルール（毎回確認）】
 * これは**ステップ9**の指示です。これより前に貼られたステップの断片・答えは、もう使いません。
